@@ -10,6 +10,8 @@ Locale, brand preferences and the optional birthday (month/day only, no year) ar
 
 ## Install and offline behavior
 
+The membership-code button sits inside the dark balance face, before the next-reward details in reading and keyboard order. It and the visible reverse-side return button retain the flip focus handling and reduced-motion behavior. Rewards precede the compact birthday section. Available rewards use the existing warm surface and check/text; upcoming rewards use stronger type, while future reward titles use the existing muted text color without opacity. Small text on the warm available surface uses the darker existing text tokens (muted text contrast 5.33:1), rather than primary brown (4.28:1 on that surface).
+
 - The membership QR face requests a screen wake lock in secure contexts when supported, including while its enlargement dialog is open. It releases on returning to the balance, hiding the page, or unmounting, and requests again on returning to the visible QR. Late requests are released after dismissal. Denial, battery-saving restrictions and unsupported browsers silently retain normal QR behavior; no lock is promised or simulated.
 
 - Manifest: `/manifest.webmanifest`, stable id `/`, start URL `/`, scope `/`, standalone display, themed browser chrome. No membership tokens occur in install or entry URLs.

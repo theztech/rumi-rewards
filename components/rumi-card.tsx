@@ -147,6 +147,17 @@ export function RumiCard({ ar }: { ar: boolean }) {
               <span>{t("رقم العضوية", "MEMBER NO.")}</span>
               <span dir="ltr">{demoMembership.number}</span>
             </div>
+            <div className="pass-action">
+              <Button
+                ref={frontButton}
+                variant="ghost"
+                className="pass-code"
+                onClick={flip}
+              >
+                <QrCode className="size-[18px]" aria-hidden="true" />
+                <span>{t("عرض رمز العضوية", "Show membership code")}</span>
+              </Button>
+            </div>
           </div>
           <section className="pass-reward" aria-labelledby="next-reward">
             <div className="reward-overline">
@@ -172,7 +183,7 @@ export function RumiCard({ ar }: { ar: boolean }) {
                 <p>
                   {next
                     ? next.id === "coffee"
-                      ? t("نقطة لقهوتك القادمة", "points to your next coffee")
+                      ? t("نقطة وبتختار قهوتك", "points to your next coffee")
                       : t("نقطة لمكافأتك القادمة", "points to your next reward")
                     : t("مكافآت متاحة بنقاطك", "rewards within reach")}
                 </p>
@@ -209,17 +220,6 @@ export function RumiCard({ ar }: { ar: boolean }) {
               </>
             )}
           </section>
-          <div className="pass-action">
-            <Button
-              ref={frontButton}
-              variant="ghost"
-              className="pass-code"
-              onClick={flip}
-            >
-              <QrCode className="size-[18px]" aria-hidden="true" />
-              <span>{t("عرض رمز العضوية", "Show membership code")}</span>
-            </Button>
-          </div>
         </div>
         <div
           className="membership-pass flip-face flip-back"
@@ -228,21 +228,27 @@ export function RumiCard({ ar }: { ar: boolean }) {
           style={{ transform: reducedMotion ? "none" : "rotateY(180deg)" }}
         >
           <Button
-            ref={backButton}
             variant="ghost"
             className="flip-hit-area"
             onClick={flip}
-            aria-label={t(
-              "اقلب البطاقة للعودة إلى الرصيد",
-              "Flip card back to balance"
-            )}
+            tabIndex={-1}
+            aria-hidden="true"
           />
           <div className="flip-back-heading">
             <h2>{t("رمز العضوية", "Membership code")}</h2>
-            <span>
-              <RotateCcw size={16} />
-              {t("العودة للرصيد", "Back to balance")}
-            </span>
+            <Button
+              ref={backButton}
+              variant="ghost"
+              className="flip-return"
+              onClick={flip}
+            >
+              <RotateCcw
+                size={16}
+                className="rtl:-scale-x-100"
+                aria-hidden="true"
+              />
+              {t("رجوع للرصيد", "Back to balance")}
+            </Button>
           </div>
           <div className="flip-back-code">
             <Image

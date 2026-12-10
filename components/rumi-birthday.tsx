@@ -85,11 +85,6 @@ export function RumiBirthday({
     >
       <div className="birthday-header">
         <div className="birthday-copy">
-          {!initialBirthday && (
-            <p className="birthday-label">
-              {t("يومك المميز", "Your special day")}
-            </p>
-          )}
           <h2
             id="birthday-heading"
             className={initialBirthday ? "birthday-heading-saved" : undefined}
@@ -118,7 +113,7 @@ export function RumiBirthday({
           ) : (
             <p className="birthday-note">
               {t(
-                "لنحتفل معك. اليوم والشهر فقط.",
+                "خلّينا نحتفل معك. اليوم والشهر بس.",
                 "We’d love to celebrate with you. Just the day and month."
               )}
             </p>
@@ -200,7 +195,7 @@ export function RumiBirthday({
           </div>
           <p id="birthday-privacy" className="birthday-note">
             {t(
-              "اختياري، دون سنة الميلاد. يُحفظ في هذا المتصفح فقط، ويمكنك حذفه.",
+              "اختياري، من دون السنة. بنحفظه بهالمتصفح بس، وبتقدر تحذفه بأي وقت.",
               "Optional, without your birth year. Saved only in this browser; you can remove it anytime."
             )}
           </p>

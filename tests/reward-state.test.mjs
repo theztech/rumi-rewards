@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { getRewardSummary } from "../lib/reward-state.ts"
+import { getNewlyAvailableRewards, getRewardSummary } from "../lib/reward-state.ts"
 import { demoMembership } from "../lib/demo-membership.ts"
 
 test("120 points unlocks the 100-point discount while coffee stays next", () => {
@@ -30,4 +30,13 @@ test("all rewards covered has no further target", () => {
   const { available, next } = getRewardSummary(demoMembership.rewards, 300)
   assert.equal(available.length, demoMembership.rewards.length)
   assert.equal(next, undefined)
+})
+
+test("reward moments only include thresholds crossed by an increase", () => {
+  const crossed = (before, after) => getNewlyAvailableRewards(demoMembership.rewards, before, after).map((reward) => reward.id)
+  assert.deepEqual(crossed(120, 149), [])
+  assert.deepEqual(crossed(120, 150), ["coffee"])
+  assert.deepEqual(crossed(120, 200), ["coffee", "seven-jd-off"])
+  assert.deepEqual(crossed(150, 150), [])
+  assert.deepEqual(crossed(200, 100), [])
 })

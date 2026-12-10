@@ -169,8 +169,8 @@ export function Membership({
             <div className="details-column">
               {brand === "rumi" && !offline && (
                 <>
-                  <RumiBirthday ar={ar} initialBirthday={initialBirthday} />
                   <RumiRewards ar={ar} />
+                  <RumiBirthday ar={ar} initialBirthday={initialBirthday} />
                 </>
               )}
             </div>
