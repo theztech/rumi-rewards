@@ -34,11 +34,8 @@ export function InstallApp({ ar }: { ar: boolean }) {
     <MembershipDialog
       trigger={
         <>
-          <Download size={18} />
-          <span className="install-full">
-            {ar ? "تثبيت التطبيق" : "Install app"}
-          </span>
-          <span className="install-short">{ar ? "تثبيت" : "Install"}</span>
+          <Download size={15} aria-hidden="true" />
+          <span>{ar ? "تثبيت" : "Install"}</span>
         </>
       }
       title={ar ? "تثبيت مكافآت رومي" : "Install Rumi rewards"}

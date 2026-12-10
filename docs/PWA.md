@@ -6,7 +6,7 @@ Mobile-first Rumi membership UI, built on the existing Next 16.4.6 / Base UI / M
 
 All points, rewards, visits and the card number are fictional fixtures. At the product owner's request, there are no demo labels in the visual UI. This does **not** make this a live loyalty service: the QR encodes `RUMI-DEMO-000024-NOT-VALID`, the card dialog explains that membership services are unavailable, and there is no redemption action or transaction API. Replace the fixture components with an authenticated backend before customer release. Odoo integration, earning rules, reward thresholds and brand participation remain unverified. Bahi/Oliva do not inherit Rumi balances or rewards.
 
-Only non-sensitive locale and brand preferences are persisted in HttpOnly, SameSite=Lax cookies. Server rendering sets `html[lang]`, `html[dir]` and the Base UI DirectionProvider from the same locale. Switching language preserves the selected brand.
+Locale, brand preferences and the optional birthday (month/day only, no year) are persisted in HttpOnly, SameSite=Lax cookies, Secure in production, for up to one year. Birthday entry explicitly explains browser-only storage and supports editing and deletion. This is a browser preference, not an authenticated member record or proof of gift eligibility; account integration and gift policy remain unfinished. Server rendering sets `html[lang]`, `html[dir]` and the Base UI DirectionProvider from the same locale. Switching language preserves the selected brand and birthday. Birthday data is never added to public offline assets or service-worker caches.
 
 ## Install and offline behavior
 

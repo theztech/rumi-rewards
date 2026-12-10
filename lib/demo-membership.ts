@@ -1,6 +1,8 @@
 // Fictional fixtures only. Replace through an authenticated integration before customer release.
 // Each brand owns its own membership; no cross-brand balance or rules are assumed.
 export const demoMembership = {
+  name: { ar: "أمجد دراوشة", en: "Amjad Darawsheh" },
+  memberSince: "2026-11-26",
   number: "RM · 000 024",
   points: 120,
   visits: [

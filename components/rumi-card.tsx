@@ -47,6 +47,12 @@ export function RumiCard({ ar }: { ar: boolean }) {
   const t = (arabic: string, english: string) => (ar ? arabic : english)
   const format = (value: number) =>
     new Intl.NumberFormat(ar ? "ar-JO" : "en-GB").format(value)
+  const memberSince = new Intl.DateTimeFormat(ar ? "ar-JO" : "en-GB", {
+    month: "long",
+    year: "numeric",
+    calendar: "gregory",
+    timeZone: "UTC",
+  }).format(new Date(`${demoMembership.memberSince}T00:00:00Z`))
   const { available, next } = getRewardSummary(
     demoMembership.rewards,
     demoMembership.points
@@ -107,8 +113,14 @@ export function RumiCard({ ar }: { ar: boolean }) {
             )}
           />
           <div className="pass-balance">
-            <div className="pass-topline">
-              <span>{t("بطاقة العضوية", "MEMBERSHIP CARD")}</span>
+            <div className="pass-identity">
+              <p className="pass-name">
+                <bdi>{demoMembership.name[ar ? "ar" : "en"]}</bdi>
+              </p>
+              <p className="pass-since">
+                {t("عضو منذ", "Member since")}{" "}
+                <time dateTime={demoMembership.memberSince}>{memberSince}</time>
+              </p>
             </div>
             <Image
               className="pass-watermark"
@@ -120,7 +132,6 @@ export function RumiCard({ ar }: { ar: boolean }) {
               priority
             />
             <div className="balance-display">
-              <p>{t("رصيدك", "Your balance")}</p>
               <p className="balance-value">
                 <strong>{format(demoMembership.points)}</strong>
                 <span>{t("نقطة", "points")}</span>

@@ -12,6 +12,8 @@ import { MembershipDialog } from "./membership-dialog"
 import { InstallApp } from "./install-app"
 import { RumiCard } from "./rumi-card"
 import { RumiRewards } from "./rumi-rewards"
+import { RumiBirthday } from "./rumi-birthday"
+import type { Birthday } from "@/lib/birthday"
 import { RumiSocialLinks } from "./rumi-social-links"
 import { Button } from "@/components/ui/button"
 import {
@@ -32,9 +34,11 @@ const names = {
 export function Membership({
   locale,
   initialBrand,
+  initialBirthday,
 }: {
   locale: "ar" | "en"
   initialBrand: Brand
+  initialBirthday: Birthday | null
 }) {
   const ar = locale === "ar"
   const [brand, setBrand] = useState<Brand>(initialBrand)
@@ -70,8 +74,8 @@ export function Membership({
             >
               <Image
                 src="/brand/rumi-ink.svg"
-                width={132}
-                height={40}
+                width={176}
+                height={53}
                 alt="Rumi · رومي"
                 priority
               />
@@ -163,7 +167,12 @@ export function Membership({
               )}
             </section>
             <div className="details-column">
-              {brand === "rumi" && !offline && <RumiRewards ar={ar} />}
+              {brand === "rumi" && !offline && (
+                <>
+                  <RumiBirthday ar={ar} initialBirthday={initialBirthday} />
+                  <RumiRewards ar={ar} />
+                </>
+              )}
             </div>
           </main>
           <div className="secondary-tools">
@@ -236,8 +245,8 @@ export function Membership({
               </div>
               <p className="small muted">
                 {t(
-                  "نحفظ اللغة والعلامة المختارة فقط. لا نحفظ بطاقة أو سجل زيارات دون اتصال.",
-                  "Only language and brand choices are saved. No private card or visit history is stored offline."
+                  "نحفظ تفضيلاتك وتاريخ ميلادك الاختياري (اليوم والشهر) في هذا المتصفح. لا نحفظ بطاقة أو سجل زيارات دون اتصال.",
+                  "Your preferences and optional birthday (day and month) are saved in this browser. No private card or visit history is stored offline."
                 )}
               </p>
             </MembershipDialog>
