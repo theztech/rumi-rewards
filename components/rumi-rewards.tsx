@@ -31,7 +31,7 @@ export function RumiRewards({ ar }: { ar: boolean }) {
         aria-labelledby="rewards-heading"
       >
         <div className="rewards-heading">
-          <h2 id="rewards-heading">{t("المكافآت", "Your rewards")}</h2>
+          <h2 id="rewards-heading">{t("مكافآتك", "Your rewards")}</h2>
           <span className="rewards-unit">{t("النقاط", "POINTS")}</span>
         </div>
         <ul className="reward-list">
@@ -52,13 +52,15 @@ export function RumiRewards({ ar }: { ar: boolean }) {
                     <p className="reward-meta">
                       <span>
                         {isNext
-                          ? t("مكافأتك القادمة", "Your next reward")
+                          ? reward.id === "coffee"
+                            ? t("قهوتك القادمة", "Your next coffee")
+                            : t("مكافأتك القادمة", "Up next for you")
                           : reward.description[ar ? "ar" : "en"]}
                       </span>
                       {available && (
                         <span className="reward-ready">
                           <Check size={12} aria-hidden="true" />
-                          {t("متاحة", "Available")}
+                          {t("جاهزة لك", "Ready for you")}
                         </span>
                       )}
                     </p>
@@ -109,6 +111,11 @@ export function RumiRewards({ ar }: { ar: boolean }) {
                   ))}
                 </ul>
               </ScrollArea>
+              {demoMembership.visits.length > 0 && (
+                <p className="history-thanks">
+                  {t("شكرًا لأنك تمرّ علينا.", "Thanks for stopping by.")}
+                </p>
+              )}
             </AccordionContent>
           </AccordionItem>
         </Accordion>

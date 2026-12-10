@@ -2,14 +2,9 @@
 import { useEffect, useRef, useState } from "react"
 import { motion } from "motion/react"
 import { usePrefersReducedMotion } from "./use-device"
+import { useScreenWakeLock } from "./use-screen-wake-lock"
 import Image from "next/image"
-import {
-  ArrowUpRight,
-  Check,
-  RotateCcw,
-  ScanLine,
-  Maximize2,
-} from "lucide-react"
+import { ArrowUpRight, Check, RotateCcw, QrCode, Maximize2 } from "lucide-react"
 import { MembershipDialog } from "./membership-dialog"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
@@ -19,6 +14,7 @@ import { demoMembership } from "@/lib/demo-membership"
 export function RumiCard({ ar }: { ar: boolean }) {
   const reducedMotion = usePrefersReducedMotion()
   const [flipped, setFlipped] = useState(false)
+  useScreenWakeLock(flipped)
   const cardContainer = useRef<HTMLElement>(null)
   const frontButton = useRef<HTMLButtonElement>(null)
   const backButton = useRef<HTMLButtonElement>(null)
@@ -103,14 +99,11 @@ export function RumiCard({ ar }: { ar: boolean }) {
           aria-hidden={flipped}
         >
           <Button
-            ref={frontButton}
             variant="ghost"
             className="flip-hit-area"
             onClick={flip}
-            aria-label={t(
-              "اقلب البطاقة لعرض رمز العضوية",
-              "Flip card to show membership code"
-            )}
+            tabIndex={-1}
+            aria-hidden="true"
           />
           <div className="pass-balance">
             <div className="pass-identity">
@@ -140,15 +133,12 @@ export function RumiCard({ ar }: { ar: boolean }) {
                 <p className="balance-available">
                   <Check size={14} aria-hidden="true" />
                   {available.length === 1
-                    ? t(
-                        "مكافأة متاحة بنقاطك",
-                        "1 reward available with your points"
-                      )
+                    ? t("مكافأة بانتظارك", "A reward waiting for you")
                     : t(
                         available.length === 2
-                          ? "مكافأتان متاحتان بنقاطك"
-                          : `${format(available.length)} مكافآت متاحة بنقاطك`,
-                        `${format(available.length)} rewards available with your points`
+                          ? "مكافأتان بانتظارك"
+                          : `${format(available.length)} مكافآت بانتظارك`,
+                        `${format(available.length)} rewards waiting for you`
                       )}
                 </p>
               )}
@@ -181,7 +171,9 @@ export function RumiCard({ ar }: { ar: boolean }) {
                 <strong>{format(next ? remaining : available.length)}</strong>
                 <p>
                   {next
-                    ? t("نقطة تفصلك عنها", "points to go")
+                    ? next.id === "coffee"
+                      ? t("نقطة لقهوتك القادمة", "points to your next coffee")
+                      : t("نقطة لمكافأتك القادمة", "points to your next reward")
                     : t("مكافآت متاحة بنقاطك", "rewards within reach")}
                 </p>
               </div>
@@ -217,17 +209,16 @@ export function RumiCard({ ar }: { ar: boolean }) {
               </>
             )}
           </section>
-          <div className="pass-action" aria-hidden="true">
-            <div className="pass-code">
-              <span className="scan-icon">
-                <ScanLine size={25} />
-              </span>
-              <span className="scan-label">
-                <strong>{t("عرض رمز العضوية", "Show membership code")}</strong>
-                <span>{t("المس البطاقة لقلبها", "Tap the card to flip")}</span>
-              </span>
-              <RotateCcw className="scan-arrow" size={22} />
-            </div>
+          <div className="pass-action">
+            <Button
+              ref={frontButton}
+              variant="ghost"
+              className="pass-code"
+              onClick={flip}
+            >
+              <QrCode className="size-[18px]" aria-hidden="true" />
+              <span>{t("عرض رمز العضوية", "Show membership code")}</span>
+            </Button>
           </div>
         </div>
         <div

@@ -10,6 +10,8 @@ Locale, brand preferences and the optional birthday (month/day only, no year) ar
 
 ## Install and offline behavior
 
+- The membership QR face requests a screen wake lock in secure contexts when supported, including while its enlargement dialog is open. It releases on returning to the balance, hiding the page, or unmounting, and requests again on returning to the visible QR. Late requests are released after dismissal. Denial, battery-saving restrictions and unsupported browsers silently retain normal QR behavior; no lock is promised or simulated.
+
 - Manifest: `/manifest.webmanifest`, stable id `/`, start URL `/`, scope `/`, standalone display, themed browser chrome. No membership tokens occur in install or entry URLs.
 - Real PNG icons: 192, 512, Apple touch 180, and separate maskable 512. The original Rumi mark stays inside the maskable central safe circle. Regenerate with `node scripts/generate-pwa-assets.mjs`.
 - On eligible Chromium browsers, the installation dialog invokes the captured `beforeinstallprompt` only after a user click. Otherwise it provides browser-menu guidance. iPhone/iPad instructions explain Share → Add to Home Screen and Open as Web App where shown. Standalone mode hides the installation entry.

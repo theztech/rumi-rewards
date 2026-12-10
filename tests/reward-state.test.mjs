@@ -20,7 +20,7 @@ test("qualification includes the exact threshold", () => {
   )
   const { available, next } = getRewardSummary(demoMembership.rewards, 150)
   assert.equal(available.length, 2)
-  assert.equal(next.id, "two-jd-off")
+  assert.equal(next.id, "seven-jd-off")
 })
 test("the next reward is chosen by cost, not catalog order", () => {
   const { next } = getRewardSummary([...demoMembership.rewards].reverse(), 120)

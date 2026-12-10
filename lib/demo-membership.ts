@@ -1,5 +1,7 @@
 // Fictional fixtures only. Replace through an authenticated integration before customer release.
 // Each brand owns its own membership; no cross-brand balance or rules are assumed.
+// Illustrative discounts improve from 3 to 3.5 to 4 JD per 100 points.
+// Product rewards still need pricing against Rumi's menu; this is not an approved offer policy.
 export const demoMembership = {
   name: { ar: "أمجد دراوشة", en: "Amjad Darawsheh" },
   memberSince: "2026-11-26",
@@ -21,12 +23,15 @@ export const demoMembership = {
       id: "coffee",
       points: 150,
       title: { ar: "قهوة من اختيارك", en: "A coffee of your choice" },
-      description: { ar: "فنجان قهوة", en: "One cup of coffee" },
+      description: {
+        ar: "قهوتك المعتادة، أو اختيار جديد",
+        en: "Your usual, or a new favourite",
+      },
     },
     {
-      id: "two-jd-off",
+      id: "seven-jd-off",
       points: 200,
-      title: { ar: "خصم ٢ د.أ", en: "2 JD off" },
+      title: { ar: "خصم ٧ د.أ", en: "7 JD off" },
       description: { ar: "على طلبك القادم", en: "Your next order" },
     },
     {
@@ -39,9 +44,9 @@ export const demoMembership = {
       },
     },
     {
-      id: "twenty-percent-off",
+      id: "twelve-jd-off",
       points: 300,
-      title: { ar: "خصم ٢٠٪", en: "20% off" },
+      title: { ar: "خصم ١٢ د.أ", en: "12 JD off" },
       description: { ar: "على طلبك القادم", en: "Your next order" },
     },
   ],

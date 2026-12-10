@@ -352,49 +352,34 @@ html {
 }
 .pass-action {
   grid-column: 1/-1;
+  position: relative;
+  z-index: 3;
+  padding: 8px 24px;
 }
 .pass-action .pass-code {
   display: flex;
   width: 100%;
-  min-height: 80px;
+  min-height: 44px;
   height: auto;
-  border-radius: 0;
-  justify-content: flex-start;
-  text-align: start;
-  gap: 16px;
-  padding: 18px 32px;
+  border-radius: 8px;
+  gap: 10px;
+  padding: 10px 12px;
   white-space: normal;
+  background: transparent;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+.pass-code > span {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 4px;
 }
 .pass-code:hover {
   background: var(--muted);
 }
-.scan-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.scan-label {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.scan-label strong {
-  font-size: 15px;
-  font-weight: 800;
-}
-.scan-label > span {
-  font-size: 11px;
-  color: var(--muted-foreground);
-}
-.scan-arrow {
-  margin-inline-start: auto;
-  transition: transform 0.2s ease;
-}
-.pass-code:hover .scan-arrow {
-  transform: translateY(-3px);
+.pass-code:hover > span {
+  text-decoration-color: currentColor;
 }
 .birthday-section {
   max-width: 560px;
@@ -703,6 +688,11 @@ html[lang="ar"] .rewards-unit {
   color: var(--muted-foreground);
   margin-top: 6px;
 }
+.history-thanks {
+  padding: 8px 12px 12px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
 .secondary-tools {
   display: flex;
   align-items: center;
@@ -986,20 +976,8 @@ html[lang="ar"] .reward-copy h3 {
   .progress-caption {
     margin-top: 10px;
   }
-  .pass-action .pass-code {
-    min-height: 76px;
-    padding: 14px 22px;
-    gap: 12px;
-  }
-  .scan-label strong {
-    font-size: 14px;
-  }
-  .scan-icon {
-    width: 40px;
-    height: 40px;
-  }
-  .scan-label > span {
-    font-size: 10px;
+  .pass-action {
+    padding: 8px 20px;
   }
 
   .visit-history {
@@ -1032,9 +1010,6 @@ html[lang="ar"] .reward-copy h3 {
   .pass-reward h2 {
     font-size: 22px;
   }
-  .scan-label strong {
-    font-size: 13px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1046,24 +1021,12 @@ html[lang="ar"] .reward-copy h3 {
   }
 }
 
-.scan-icon {
-  background: var(--muted);
-}
 .pass-code:focus-visible {
   outline: 3px solid var(--ring);
-  outline-offset: -6px;
+  outline-offset: 3px;
 }
 .visit-history {
   border: 0;
-}
-
-.scan-icon svg {
-  width: 25px;
-  height: 25px;
-}
-.pass-code .scan-arrow {
-  width: 22px;
-  height: 22px;
 }
 
 /* The two faces share a grid cell so the flip never shifts the page. */
@@ -1095,14 +1058,6 @@ html[lang="ar"] .reward-copy h3 {
 .flip-hit-area:focus-visible {
   outline: 3px solid var(--ring);
   outline-offset: -6px;
-}
-.flip-front .pass-code {
-  display: flex;
-  width: 100%;
-  min-height: 80px;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 32px;
 }
 .flip-back {
   display: flex;
@@ -1168,11 +1123,6 @@ html[lang="ar"] .reward-copy h3 {
   visibility: hidden;
 }
 @media (max-width: 760px) {
-  .flip-front .pass-code {
-    min-height: 76px;
-    padding: 14px 22px;
-    gap: 12px;
-  }
   .flip-back {
     padding: 24px;
     gap: 16px;

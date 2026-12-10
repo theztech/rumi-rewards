@@ -118,8 +118,8 @@ export function RumiBirthday({
           ) : (
             <p className="birthday-note">
               {t(
-                "أضف يوم ميلادك وشهره لنحتفل معك.",
-                "Add your day and month so we can celebrate with you."
+                "لنحتفل معك. اليوم والشهر فقط.",
+                "We’d love to celebrate with you. Just the day and month."
               )}
             </p>
           )}
