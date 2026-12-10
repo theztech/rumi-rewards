@@ -1,6 +1,6 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from "next"
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ["192.168.1.26"],
+  allowedDevOrigins: ["192.168.*.*"],
   async headers() {
     return [
       {
@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
         ],
       },
-    ];
+    ]
   },
-};
-export default nextConfig;
+}
+export default nextConfig

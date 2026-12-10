@@ -1,17 +1,10 @@
 "use client"
 
 import { useEffect, useRef, useState, useTransition } from "react"
-import { CakeSlice } from "lucide-react"
+import { CakeSlice, ChevronDown } from "lucide-react"
 import { setBirthday } from "@/app/actions"
 import { daysInBirthdayMonth, type Birthday } from "@/lib/birthday"
 import { Button } from "@/components/ui/button"
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectItem,
-} from "@/components/ui/select"
 
 export function RumiBirthday({
   ar,
@@ -26,7 +19,7 @@ export function RumiBirthday({
   const [error, setError] = useState(false)
   const [pending, startTransition] = useTransition()
   const editButton = useRef<HTMLButtonElement>(null)
-  const dayButton = useRef<HTMLButtonElement>(null)
+  const dayInput = useRef<HTMLSelectElement>(null)
   const interacted = useRef(false)
   const t = (arabic: string, english: string) => (ar ? arabic : english)
   const locale = ar ? "ar-JO" : "en-GB"
@@ -59,7 +52,7 @@ export function RumiBirthday({
     : ""
 
   useEffect(() => {
-    if (interacted.current) (editing ? dayButton : editButton).current?.focus()
+    if (interacted.current) (editing ? dayInput : editButton).current?.focus()
   }, [editing])
 
   function openEditor() {
@@ -85,25 +78,51 @@ export function RumiBirthday({
     })
   }
   return (
-    <section className="birthday-section" aria-labelledby="birthday-heading">
+    <section
+      className="birthday-section"
+      data-compact={Boolean(initialBirthday) && !editing}
+      aria-labelledby="birthday-heading"
+    >
       <div className="birthday-header">
         <div className="birthday-copy">
-          <p className="birthday-label">
-            {t("يومك المميز", "Your special day")}
-          </p>
-          <h2 id="birthday-heading">
+          {!initialBirthday && (
+            <p className="birthday-label">
+              {t("يومك المميز", "Your special day")}
+            </p>
+          )}
+          <h2
+            id="birthday-heading"
+            className={initialBirthday ? "birthday-heading-saved" : undefined}
+          >
             {initialBirthday
               ? t("عيد ميلادك", "Your birthday")
               : t("متى عيد ميلادك؟", "When’s your birthday?")}
           </h2>
-          <p className="birthday-note" role="status">
-            {initialBirthday
-              ? date
-              : t(
-                  "أضف يوم ميلادك وشهره لنحتفل معك.",
-                  "Add your day and month so we can celebrate with you."
-                )}
-          </p>
+          {initialBirthday ? (
+            <div className="birthday-saved-row">
+              <p className="birthday-date" role="status">
+                {date}
+              </p>
+              {!editing && (
+                <Button
+                  ref={editButton}
+                  variant="ghost"
+                  className="birthday-edit birthday-edit-inline"
+                  aria-label={t("تعديل تاريخ الميلاد", "Edit birthday")}
+                  onClick={openEditor}
+                >
+                  {t("تعديل", "Edit")}
+                </Button>
+              )}
+            </div>
+          ) : (
+            <p className="birthday-note">
+              {t(
+                "أضف يوم ميلادك وشهره لنحتفل معك.",
+                "Add your day and month so we can celebrate with you."
+              )}
+            </p>
+          )}
         </div>
         <CakeSlice
           className="birthday-drawing"
@@ -124,54 +143,59 @@ export function RumiBirthday({
           <div className="birthday-fields">
             <div>
               <label htmlFor="birthday-day">{t("اليوم", "Day")}</label>
-              <Select
-                value={day || null}
-                items={days}
-                disabled={pending}
-                onValueChange={(value) => setDay(value ?? "")}
-              >
-                <SelectTrigger
-                  ref={dayButton}
+              <div className="birthday-select">
+                <select
+                  ref={dayInput}
                   id="birthday-day"
+                  name="birthday-day"
+                  autoComplete="bday-day"
+                  required
+                  value={day}
+                  disabled={pending}
+                  onChange={(event) => setDay(event.target.value)}
                   aria-describedby="birthday-privacy"
                 >
-                  <SelectValue placeholder={t("اليوم", "Day")} />
-                </SelectTrigger>
-                <SelectContent>
+                  <option value="" disabled>
+                    {t("اليوم", "Day")}
+                  </option>
                   {days.map((item) => (
-                    <SelectItem key={item.value} value={item.value}>
+                    <option key={item.value} value={item.value}>
                       {item.label}
-                    </SelectItem>
+                    </option>
                   ))}
-                </SelectContent>
-              </Select>
+                </select>
+                <ChevronDown size={16} aria-hidden="true" />
+              </div>
             </div>
             <div>
               <label htmlFor="birthday-month">{t("الشهر", "Month")}</label>
-              <Select
-                value={month || null}
-                items={months}
-                disabled={pending}
-                onValueChange={(value) => {
-                  setMonth(value ?? "")
-                  if (value && Number(day) > daysInBirthdayMonth(Number(value)))
-                    setDay("")
-                }}
-              >
-                <SelectTrigger
+              <div className="birthday-select">
+                <select
                   id="birthday-month"
+                  name="birthday-month"
+                  autoComplete="bday-month"
+                  required
+                  value={month}
+                  disabled={pending}
+                  onChange={(event) => {
+                    const value = event.target.value
+                    setMonth(value)
+                    if (Number(day) > daysInBirthdayMonth(Number(value)))
+                      setDay("")
+                  }}
                   aria-describedby="birthday-privacy"
                 >
-                  <SelectValue placeholder={t("الشهر", "Month")} />
-                </SelectTrigger>
-                <SelectContent>
+                  <option value="" disabled>
+                    {t("الشهر", "Month")}
+                  </option>
                   {months.map((item) => (
-                    <SelectItem key={item.value} value={item.value}>
+                    <option key={item.value} value={item.value}>
                       {item.label}
-                    </SelectItem>
+                    </option>
                   ))}
-                </SelectContent>
-              </Select>
+                </select>
+                <ChevronDown size={16} aria-hidden="true" />
+              </div>
             </div>
           </div>
           <p id="birthday-privacy" className="birthday-note">
@@ -213,18 +237,16 @@ export function RumiBirthday({
             )}
           </div>
         </form>
-      ) : (
+      ) : !initialBirthday ? (
         <Button
           ref={editButton}
           variant="ghost"
           className="birthday-edit"
           onClick={openEditor}
         >
-          {initialBirthday
-            ? t("تعديل التاريخ", "Edit date")
-            : t("إضافة تاريخ الميلاد", "Add birthday")}
+          {t("إضافة تاريخ الميلاد", "Add birthday")}
         </Button>
-      )}
+      ) : null}
     </section>
   )
 }

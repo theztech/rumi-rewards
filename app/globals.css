@@ -408,6 +408,32 @@ html {
   align-items: center;
   gap: 20px;
 }
+.birthday-section[data-compact="true"] {
+  padding-block: 20px;
+}
+.birthday-copy h2.birthday-heading-saved {
+  margin-top: 0;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+}
+.birthday-saved-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-top: 4px;
+}
+.birthday-date {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.birthday-section[data-compact="true"] .birthday-drawing {
+  width: 36px;
+  height: 36px;
+}
 .birthday-edit {
   min-height: 44px;
   margin-top: 12px;
@@ -417,6 +443,18 @@ html {
 .birthday-edit:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+.birthday-edit.birthday-edit-inline {
+  margin-top: 0;
+  padding-inline: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 4px;
+}
+.birthday-edit.birthday-edit-inline:hover {
+  text-decoration-color: currentColor;
 }
 .birthday-form {
   margin-top: 20px;
@@ -431,10 +469,33 @@ html {
   margin-bottom: 8px;
   font-size: 12px;
 }
-.birthday-fields [data-slot="select-trigger"] {
+.birthday-select {
+  position: relative;
+}
+.birthday-select select {
+  appearance: none;
   width: 100%;
   min-height: 44px;
+  padding-block: 8px;
+  padding-inline: 12px 36px;
+  border: 1px solid var(--input);
+  border-radius: 999px;
   background: var(--card);
+  color: var(--foreground);
+  font-family: inherit;
+  font-size: 16px;
+}
+.birthday-select select:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.birthday-select svg {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted-foreground);
+  pointer-events: none;
 }
 .birthday-actions {
   display: flex;
